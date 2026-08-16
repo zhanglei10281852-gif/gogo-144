@@ -161,6 +161,9 @@ func loadRule(r *rig.Rig) []Finding {
 func sameZone(r *rig.Rig, first, second string) bool {
 	one := r.ZoneOf(first)
 	two := r.ZoneOf(second)
+	if one == nil || two == nil {
+		return false
+	}
 	return one.Name == two.Name
 }
 
